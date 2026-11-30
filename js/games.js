@@ -67,11 +67,12 @@ const GAMES = [
 			{ keys: "M", action: "Mute / unmute" },
 		],
 		cover: "games/climbproof/images/action.png",
+		// thumb: optional separate image for the home-page card. Without it, the card uses cover.
+		// This one is cropped to the card's inset shape (about 2.29:1) so nothing gets cut off.
+		thumb: "games/climbproof/images/thumb.png",
 		// coverInset: true leaves a border around the home-page card image, like Tower Break's
 		// (whose PNG already has one built in, so it doesn't need this).
 		coverInset: true,
-		// coverWhole: true shrinks the card image to show all of it, so the whole tower and beacon fit.
-		coverWhole: true,
 		screenshots: [
 			{ src: "games/climbproof/images/action.gif", caption: "A wave in action", wide: true },
 			{ src: "games/climbproof/images/draft.png", caption: "Drafting a card after a wave", wide: true },

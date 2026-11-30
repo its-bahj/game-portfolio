@@ -20,12 +20,9 @@ for (const game of GAMES) {
 	// classList.add adds a class without removing ones already there.
 	if (game.coverInset) {
 		img.classList.add("inset");
-	}
-	// coverWhole: true shows the entire cover image instead of cropping it (see .whole in style.css).
-	if (game.coverWhole) {
-		img.classList.add("whole");
-	}
-	img.src = game.cover;
+	}	// Use the card thumbnail if the game has one, otherwise the cover.
+	// "a || b" means "a, or b if a is missing".
+	img.src = game.thumb || game.cover;
 	img.alt = game.title + " cover art";
 	card.appendChild(img);
 
