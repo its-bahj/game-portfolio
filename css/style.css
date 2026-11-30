@@ -19,6 +19,7 @@
 	--text-muted: #a7a39a;
 	--accent: #c0412f;      /* ruby red */
 	--accent-2: #b97a45;    /* paddle wood */
+	--accent-2-hover: #d9955c;  /* lighter, warmer wood: the same orange "lighting up" on hover */
 	--radius: 6px;
 	--pixel-font: "Upheaval", "Courier New", monospace;
 	--body-font: system-ui, "Segoe UI", Roboto, sans-serif;
@@ -135,7 +136,7 @@ a:hover { color: var(--text); }
 .game-card:hover,
 .game-card:focus-visible {
 	transform: translateY(-3px);
-	border-color: var(--accent-2);
+	border-color: var(--accent-2-hover);
 }
 
 .game-card img {
@@ -298,7 +299,8 @@ a.play-button {
 }
 
 .game-links a:hover {
-	background: var(--accent-2);
+	background: var(--accent-2-hover);
+	border-color: var(--accent-2-hover);
 	color: var(--bg);
 }
 
