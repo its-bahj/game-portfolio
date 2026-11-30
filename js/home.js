@@ -21,6 +21,10 @@ for (const game of GAMES) {
 	if (game.coverInset) {
 		img.classList.add("inset");
 	}
+	// coverWhole: true shows the entire cover image instead of cropping it (see .whole in style.css).
+	if (game.coverWhole) {
+		img.classList.add("whole");
+	}
 	img.src = game.cover;
 	img.alt = game.title + " cover art";
 	card.appendChild(img);

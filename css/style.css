@@ -154,6 +154,13 @@ a:hover { color: var(--text); }
 	padding: 5.86% 6.25%;
 }
 
+/* "Zoom out": show the whole image instead of cropping it to fill the box.
+   cover = fill the box, cutting off whatever sticks out (the default above).
+   contain = shrink until the whole image fits, leaving empty space at the sides. */
+.game-card img.whole {
+	object-fit: contain;
+}
+
 .game-card-body {
 	padding: 1rem 1.1rem 1.2rem;
 }
