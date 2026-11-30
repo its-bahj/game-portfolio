@@ -49,4 +49,6 @@ then open <http://localhost:8080>. Stop it with `Ctrl+C`.
 ## Credits
 
 - Tower Break art, sprites and backgrounds: by Bahj.
+- Climbproof: designed and directed by Bahj, built with AI assistance. Its build is `games/climbproof/play/index.html`, copied from the itch.io 1.0 zip.
+- Climbproof fonts: Pixelify Sans and Rubik (SIL Open Font License), loaded from Google Fonts.
 - Font: Upheaval TT by Brian Kent (freeware). See `assets/fonts/upheaval.txt`.

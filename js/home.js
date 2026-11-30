@@ -12,7 +12,10 @@ for (const game of GAMES) {
 
 	// Cover image at the top of the card.
 	const img = document.createElement("img");
-	img.className = "pixel-art";
+	// Only pixel-art games get the "keep pixels sharp" style (see .pixel-art in style.css).
+	if (game.pixelArt) {
+		img.className = "pixel-art";
+	}
 	img.src = game.cover;
 	img.alt = game.title + " cover art";
 	card.appendChild(img);

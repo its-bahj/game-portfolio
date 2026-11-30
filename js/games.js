@@ -20,6 +20,8 @@ const GAMES = [
 			"Each level adds another row of bricks and makes the ball a little faster. Watch for rubies hidden in the wall: they are worth eight times as much as a normal brick.",
 		],
 		tags: ["Godot 4", "GDScript", "2D", "Arcade", "Pixel art"],
+		// pixelArt: true keeps tiny sprites crisp when they're scaled up. Leave it out for smooth art.
+		pixelArt: true,
 		status: "In development",
 		controls: [
 			{ keys: "← / →", action: "Move the paddle" },
@@ -43,5 +45,40 @@ const GAMES = [
 		playUrl: null,
 		// playSize: the game's window size, so the embedded game keeps its shape.
 		playSize: { width: 1152, height: 648 },
+	},
+	{
+		id: "climbproof",
+		title: "Climbproof",
+		tagline: "Every floor is a trap. Build the tower they can't climb.",
+		description: [
+			"Climbers swarm in from both sides and scale your tower's walls to reach the beacon on top. Every floor is a trap brick that hurts whoever climbs past it: flame, ice, spikes, oil, tesla coils, bounce pads, ledge guns, poison and void.",
+			"After each wave you draft one of three cards to build new bricks, level up old ones, add floors or power up a whole brick type. Find the combos: oil under flame triples fire damage, chilled climbers take double tesla damage, and ice above spikes makes climbers slip back onto them.",
+			"Beat the Warlord at wave 30 to win, then keep going in endless mode. It's a single HTML file: plain JavaScript and Canvas, with every sprite drawn in code and every sound synthesized.",
+		],
+		// credits: optional line shown under the description.
+		credits: "Designed and directed by Bahj, built with AI assistance.",
+		tags: ["HTML5", "JavaScript", "Canvas", "Tower defense", "Roguelike"],
+		status: "Prototype · v1.0",
+		controls: [
+			{ keys: "Click / tap", action: "Pick cards and choose a floor to build on" },
+			{ keys: "1 / 2 / 3", action: "Pick a card" },
+			{ keys: "Space", action: "Start the next wave" },
+			{ keys: "Esc", action: "Cancel building" },
+			{ keys: "M", action: "Mute / unmute" },
+		],
+		cover: "games/climbproof/images/action.png",
+		screenshots: [
+			{ src: "games/climbproof/images/action.gif", caption: "A wave in action", wide: true },
+			{ src: "games/climbproof/images/draft.png", caption: "Drafting a card after a wave", wide: true },
+			{ src: "games/climbproof/images/victory.png", caption: "Victory at wave 30", wide: true },
+			{ src: "games/climbproof/images/itch-cover.png", caption: "Cover art" },
+			{ src: "games/climbproof/images/phone-action.png", caption: "Phone layout" },
+			{ src: "games/climbproof/images/phone-warning.png", caption: "New climber warning on phone" },
+		],
+		playUrl: "games/climbproof/play/index.html",
+		// playEmbed: false opens the game as its own full page instead of inside this page.
+		// Climbproof has its own header, help section and phone layout, so it needs the whole window.
+		playEmbed: false,
+		playSize: { width: 900, height: 600 },
 	},
 ];

@@ -22,6 +22,7 @@ You are welcome to link to this site and to share screenshots of it when talking
 ## Not mine
 
 - **Upheaval TT** font (`assets/fonts/`) is by Brian Kent and is freeware under its own terms. See `assets/fonts/upheaval.txt`.
+- **Pixelify Sans** and **Rubik** fonts, used by Climbproof, are loaded from Google Fonts under the SIL Open Font License.
 
 ## Contact
 

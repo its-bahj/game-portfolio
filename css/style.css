@@ -269,6 +269,24 @@ a:hover { color: var(--text); }
 	background: #d65441;
 }
 
+/* The play button is sometimes a link (<a>), which is underlined by default. */
+a.play-button {
+	text-decoration: none;
+}
+
+/* Games that open in their own page: show the cover, darkened, behind the button. */
+.play-link {
+	background-size: cover;
+	background-position: center;
+	box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.45);  /* a huge inner shadow = a dark tint over the image */
+}
+
+.credits {
+	font-size: 0.9rem;
+	color: var(--text-muted);
+	font-style: italic;
+}
+
 .controls {
 	border-collapse: collapse;
 }

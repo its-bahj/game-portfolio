@@ -29,7 +29,9 @@ function showGame(game) {
 	const hero = makeElement("section");
 	hero.className = "hero";
 	const cover = makeElement("img");
-	cover.className = "pixel-art";
+	if (game.pixelArt) {
+		cover.className = "pixel-art";
+	}
 	cover.src = game.cover;
 	cover.alt = "";  // empty alt = decorative image; the title next to it already says what it is
 	hero.appendChild(cover);
@@ -57,6 +59,12 @@ function showGame(game) {
 	about.appendChild(makeElement("h2", "About"));
 	for (const paragraph of game.description) {
 		about.appendChild(makeElement("p", paragraph));
+	}
+	// Optional credits line (e.g. who made what), shown in smaller text.
+	if (game.credits) {
+		const credits = makeElement("p", game.credits);
+		credits.className = "credits";
+		about.appendChild(credits);
 	}
 	page.appendChild(about);
 
@@ -92,7 +100,9 @@ function showGame(game) {
 				figure.classList.add("wide");
 			}
 			const img = makeElement("img");
-			img.className = "pixel-art";
+			if (game.pixelArt) {
+				img.className = "pixel-art";
+			}
 			img.src = shot.src;
 			img.alt = shot.caption || game.title + " screenshot";
 			img.loading = "lazy";  // only download the image when it's about to scroll into view
@@ -116,7 +126,16 @@ function makePlaySection(game) {
 	frame.className = "play-frame";
 	frame.style.aspectRatio = game.playSize.width + " / " + game.playSize.height;
 
-	if (game.playUrl) {
+	if (game.playUrl && game.playEmbed === false) {
+		// This game wants the whole window, so the button is a plain link to it.
+		// The cover image sits behind the button so the box isn't empty.
+		frame.classList.add("play-link");
+		frame.style.backgroundImage = "url('" + game.cover + "')";
+		const link = makeElement("a", "▶ Play in browser");
+		link.className = "play-button";
+		link.href = game.playUrl;
+		frame.appendChild(link);
+	} else if (game.playUrl) {
 		// We don't load the game straight away: a Godot web build is several MB,
 		// so the visitor clicks a button first. Then an <iframe> (a page inside
 		// the page) loads the exported game's index.html.
