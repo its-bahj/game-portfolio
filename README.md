@@ -41,7 +41,12 @@ then open <http://localhost:8080>. Stop it with `Ctrl+C`.
 4. In `js/games.js`, set `playUrl: "games/<id>/web/index.html"` for that game.
 5. Test with `node serve.js`. Web builds don't run from a double-clicked file.
 
+## License
+
+- **Website code** (`.html`, `.css`, `.js`, `serve.js`): MIT. See [`LICENSE`](LICENSE).
+- **Art and game content** (everything in `games/`): © 2026 Bahj, all rights reserved. See [`ART-LICENSE.md`](ART-LICENSE.md).
+
 ## Credits
 
+- Tower Break art, sprites and backgrounds: by Bahj.
 - Font: Upheaval TT by Brian Kent (freeware). See `assets/fonts/upheaval.txt`.
-- Tower Break sprites and backgrounds: copied from the Tower Break project's `assets/` folder.

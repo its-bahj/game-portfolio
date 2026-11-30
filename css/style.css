@@ -95,6 +95,13 @@ a:hover { color: var(--text); }
 	text-align: center;
 }
 
+/* Smaller, dimmer text for the copyright line, so it's present but not loud. */
+.copyright {
+	margin: 0.4rem 0 0;
+	font-size: 0.8rem;
+	opacity: 0.8;
+}
+
 /* ---------- Home page ---------- */
 
 .intro {
