@@ -79,6 +79,20 @@ a:hover { color: var(--text); }
 .site-header {
 	padding: 1rem 1.25rem;
 	border-bottom: 2px solid var(--surface-2);
+	/* Flexbox lays the children out in a row. space-between puts the first child
+	   (My Games) at the left edge and the last (Bahj) at the right edge.
+	   align-items: baseline lines up the bottoms of the letters, even though the sizes differ. */
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+}
+
+/* Same pixel font as the title, a bit smaller and in the softer grey. */
+.site-author {
+	font-family: var(--pixel-font);
+	font-size: 1.2rem;
+	letter-spacing: 0.04em;
+	color: var(--text-muted);
 }
 
 .site-title {
