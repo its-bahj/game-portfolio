@@ -1,0 +1,31 @@
+// home.js — builds one card per game on the home page (index.html).
+
+// Find the empty <section id="game-list"> in index.html.
+const list = document.getElementById("game-list");
+
+for (const game of GAMES) {
+	// Each card is a link to that game's page, e.g. game.html?id=tower-break.
+	// encodeURIComponent makes the id safe to put in a URL.
+	const card = document.createElement("a");
+	card.className = "game-card";
+	card.href = "game.html?id=" + encodeURIComponent(game.id);
+
+	// Cover image at the top of the card.
+	const img = document.createElement("img");
+	img.className = "pixel-art";
+	img.src = game.cover;
+	img.alt = game.title + " cover art";
+	card.appendChild(img);
+
+	// Text part of the card: title, one-line tagline, and tags.
+	const body = document.createElement("div");
+	body.className = "game-card-body";
+
+	// makeElement and makeTagList come from js/helpers.js.
+	body.appendChild(makeElement("h2", game.title));
+	body.appendChild(makeElement("p", game.tagline));
+	body.appendChild(makeTagList(game.tags));
+	card.appendChild(body);
+
+	list.appendChild(card);
+}

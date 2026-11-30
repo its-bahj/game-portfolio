@@ -1,0 +1,322 @@
+/* style.css — all the styling for the site. */
+
+/* Load the pixel font from Tower Break so the site matches the game.
+   Upheaval TT is freeware by Brian Kent; its readme (assets/fonts/upheaval.txt)
+   must stay next to the font file. */
+@font-face {
+	font-family: "Upheaval";
+	src: url("../assets/fonts/upheavtt.ttf") format("truetype");
+	font-display: swap; /* show a fallback font until this one has loaded */
+}
+
+/* Custom properties ("CSS variables"): define a colour once, use it everywhere
+   with var(--name). Change one line here to re-colour the whole site. */
+:root {
+	--bg: #1b1c22;          /* dark stone */
+	--surface: #272832;     /* card background */
+	--surface-2: #32333f;
+	--text: #e9e6df;
+	--text-muted: #a7a39a;
+	--accent: #c0412f;      /* ruby red */
+	--accent-2: #b97a45;    /* paddle wood */
+	--radius: 6px;
+	--pixel-font: "Upheaval", "Courier New", monospace;
+	--body-font: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+/* box-sizing: border-box makes width/height include padding and border,
+   which makes layouts much easier to reason about. */
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: var(--body-font);
+	line-height: 1.6;
+	/* Flex column + flex: 1 on <main> keeps the footer at the bottom on short pages. */
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+main {
+	flex: 1;
+}
+
+h1, h2, .site-title {
+	font-family: var(--pixel-font);
+	font-weight: normal;   /* pixel fonts look wrong when the browser fakes bold */
+	letter-spacing: 0.04em;
+	line-height: 1.1;
+}
+
+h1 { font-size: 2.6rem; margin: 0 0 0.4rem; }
+h2 { font-size: 1.6rem; margin: 2.2rem 0 0.8rem; color: var(--accent-2); }
+
+a { color: var(--accent-2); }
+a:hover { color: var(--text); }
+
+/* Pixel art is tiny and gets scaled up. Without this the browser smooths
+   (blurs) it; "pixelated" keeps the hard square pixels. */
+.pixel-art {
+	image-rendering: pixelated;
+}
+
+/* Centres the page content and stops lines getting too long to read. */
+.container {
+	width: 100%;
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 0 1.25rem;
+}
+
+/* ---------- Header & footer ---------- */
+
+.site-header {
+	padding: 1rem 1.25rem;
+	border-bottom: 2px solid var(--surface-2);
+}
+
+.site-title {
+	font-size: 1.5rem;
+	color: var(--text);
+	text-decoration: none;
+}
+
+.site-footer {
+	margin-top: 3rem;
+	padding: 1.5rem 1.25rem;
+	border-top: 2px solid var(--surface-2);
+	color: var(--text-muted);
+	font-size: 0.9rem;
+	text-align: center;
+}
+
+/* ---------- Home page ---------- */
+
+.intro {
+	padding: 2.5rem 0 1.5rem;
+}
+
+.intro p {
+	color: var(--text-muted);
+	margin: 0;
+}
+
+/* CSS grid: as many 280px+ columns as fit, each stretching to share the space.
+   On a phone that's one column; on a wide screen, two or three. */
+.game-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 1.5rem;
+}
+
+.game-card {
+	display: block;
+	background: var(--surface);
+	border: 2px solid var(--surface-2);
+	border-radius: var(--radius);
+	overflow: hidden;            /* clips the image to the rounded corners */
+	color: inherit;
+	text-decoration: none;
+	transition: transform 0.15s, border-color 0.15s;
+}
+
+.game-card:hover,
+.game-card:focus-visible {
+	transform: translateY(-3px);
+	border-color: var(--accent-2);
+}
+
+.game-card img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 2 / 1;         /* the tower art is 256x128, i.e. 2:1 */
+	object-fit: cover;
+}
+
+.game-card-body {
+	padding: 1rem 1.1rem 1.2rem;
+}
+
+.game-card-body h2 {
+	margin: 0 0 0.3rem;
+	color: var(--text);
+}
+
+.game-card-body p {
+	margin: 0 0 0.8rem;
+	color: var(--text-muted);
+}
+
+/* ---------- Tags ---------- */
+
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	list-style: none;            /* remove the bullet points */
+	margin: 0;
+	padding: 0;
+}
+
+.tags li {
+	padding: 0.1rem 0.55rem;
+	background: var(--surface-2);
+	border-radius: 999px;        /* huge radius = pill shape */
+	font-size: 0.8rem;
+	color: var(--text-muted);
+}
+
+/* ---------- Game page ---------- */
+
+/* The hero lays the title over the bottom of the cover image.
+   position: relative on the parent lets the child use position: absolute
+   to pin itself to the parent's edges (here: left, right and bottom). */
+.hero {
+	position: relative;
+	margin-top: 2rem;
+	border-radius: var(--radius);
+	overflow: hidden;
+}
+
+.hero img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 2 / 1;
+	object-fit: cover;
+}
+
+.hero-text {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 2rem 1.5rem 1.2rem;
+	/* Dark fade at the bottom so the white text is readable over the art. */
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+.hero-text p {
+	margin: 0;
+}
+
+.game-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.8rem;
+	margin-top: 1rem;
+}
+
+.status {
+	padding: 0.1rem 0.6rem;
+	border: 1px solid var(--accent);
+	border-radius: 999px;
+	color: var(--accent);
+	font-size: 0.8rem;
+}
+
+.play-frame {
+	display: grid;
+	place-items: center;         /* centre the button or message */
+	width: 100%;
+	background: #000;
+	border: 2px solid var(--surface-2);
+	border-radius: var(--radius);
+	overflow: hidden;
+}
+
+.play-frame iframe {
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.play-placeholder {
+	background: repeating-linear-gradient(45deg, var(--surface), var(--surface) 12px, var(--surface-2) 12px, var(--surface-2) 24px);
+	color: var(--text-muted);
+}
+
+.play-placeholder p {
+	padding: 0.5rem 1rem;
+	background: var(--bg);
+	border-radius: var(--radius);
+}
+
+.play-button {
+	padding: 0.8rem 1.6rem;
+	font-family: var(--pixel-font);
+	font-size: 1.4rem;
+	color: var(--text);
+	background: var(--accent);
+	border: 0;
+	border-radius: var(--radius);
+	cursor: pointer;
+}
+
+.play-button:hover {
+	background: #d65441;
+}
+
+.controls {
+	border-collapse: collapse;
+}
+
+.controls td {
+	padding: 0.35rem 1.2rem 0.35rem 0;
+}
+
+kbd {
+	display: inline-block;
+	padding: 0.1rem 0.5rem;
+	background: var(--surface-2);
+	border-bottom: 3px solid #15161b;   /* makes it look like a key you can press */
+	border-radius: 4px;
+	font-family: var(--body-font);
+	font-size: 0.9rem;
+}
+
+.gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 1rem;
+}
+
+.gallery figure {
+	margin: 0;
+	background: var(--surface);
+	border-radius: var(--radius);
+	overflow: hidden;
+}
+
+.gallery img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	object-fit: contain;         /* show the whole sprite, don't crop it */
+	background: var(--surface-2);
+}
+
+/* Wide images (like the 2:1 tower background) take two columns instead of one. */
+.gallery figure.wide {
+	grid-column: span 2;
+}
+
+.gallery figure.wide img {
+	aspect-ratio: 2 / 1;
+}
+
+.gallery figcaption {
+	padding: 0.4rem 0.6rem;
+	font-size: 0.85rem;
+	color: var(--text-muted);
+}
+
+/* Smaller headings on narrow (phone) screens. */
+@media (max-width: 600px) {
+	h1 { font-size: 2rem; }
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- js/game-page.js replaces this title with the game's name. -->
+	<title>Game | My Games</title>
+	<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+	<header class="site-header">
+		<a class="site-title" href="index.html">My Games</a>
+	</header>
+
+	<!-- One page for every game: which game to show comes from the URL, e.g. game.html?id=tower-break.
+	     js/game-page.js reads that id, finds the game in js/games.js and fills this <main>. -->
+	<main id="game-page" class="container"></main>
+
+	<footer class="site-footer">
+		<p><a href="index.html">← Back to all games</a></p>
+	</footer>
+
+	<script src="js/games.js"></script>
+	<script src="js/helpers.js"></script>
+	<script src="js/game-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Files git should never track.
+
+# Windows / macOS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor settings
+.vscode/
+.idea/
+
+# Node packages, if any are ever added
+node_modules/

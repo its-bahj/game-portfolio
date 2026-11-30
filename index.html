@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<!-- Makes the page scale properly on phones instead of showing a zoomed-out desktop page. -->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>My Games</title>
+	<meta name="description" content="A showcase of games I've made.">
+	<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+	<header class="site-header">
+		<a class="site-title" href="index.html">My Games</a>
+	</header>
+
+	<main class="container">
+		<section class="intro">
+			<h1>Games</h1>
+			<p>Things I've built while learning game development. Click a game to see more.</p>
+		</section>
+
+		<!-- Empty on purpose: js/home.js fills this with one card per game from js/games.js. -->
+		<section id="game-list" class="game-grid" aria-label="Game list"></section>
+	</main>
+
+	<footer class="site-footer">
+		<p>Made with HTML, CSS and JavaScript.</p>
+	</footer>
+
+	<!-- Order matters: home.js uses the GAMES list (games.js) and helper functions (helpers.js), so it loads last. -->
+	<script src="js/games.js"></script>
+	<script src="js/helpers.js"></script>
+	<script src="js/home.js"></script>
+</body>
+</html>
