@@ -281,6 +281,27 @@ a.play-button {
 	box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.45);  /* a huge inner shadow = a dark tint over the image */
 }
 
+/* Row of outlined buttons linking to the game elsewhere (itch.io etc.). */
+.game-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin-top: 1rem;
+}
+
+.game-links a {
+	padding: 0.45rem 1rem;
+	border: 2px solid var(--accent-2);
+	border-radius: var(--radius);
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.game-links a:hover {
+	background: var(--accent-2);
+	color: var(--bg);
+}
+
 .credits {
 	font-size: 0.9rem;
 	color: var(--text-muted);

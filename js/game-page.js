@@ -54,6 +54,21 @@ function showGame(game) {
 	// --- Play in browser (or a placeholder until there's a web build) ---
 	page.appendChild(makePlaySection(game));
 
+	// --- Links to the game elsewhere (itch.io, stores, source code) ---
+	// "game.links &&" skips this for games that don't have a links list at all.
+	if (game.links && game.links.length > 0) {
+		const links = makeElement("div");
+		links.className = "game-links";
+		for (const item of game.links) {
+			const a = makeElement("a", item.label + " ↗");  // ↗ hints that it leaves this site
+			a.href = item.url;
+			a.target = "_blank";   // open in a new tab so your site stays open
+			a.rel = "noopener";    // security: the new tab can't control this page
+			links.appendChild(a);
+		}
+		page.appendChild(links);
+	}
+
 	// --- About: one <p> per paragraph in the description list ---
 	const about = makeElement("section");
 	about.appendChild(makeElement("h2", "About"));

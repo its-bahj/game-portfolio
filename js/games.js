@@ -75,6 +75,10 @@ const GAMES = [
 			{ src: "games/climbproof/images/phone-action.png", caption: "Phone layout" },
 			{ src: "games/climbproof/images/phone-warning.png", caption: "New climber warning on phone" },
 		],
+		// links: optional buttons to other places the game lives (stores, itch.io, source code).
+		links: [
+			{ label: "itch.io page", url: "https://bahj.itch.io/climbproof" },
+		],
 		playUrl: "games/climbproof/play/index.html",
 		// playEmbed: false opens the game as its own full page instead of inside this page.
 		// Climbproof has its own header, help section and phone layout, so it needs the whole window.
