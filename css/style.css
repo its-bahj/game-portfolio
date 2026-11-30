@@ -87,12 +87,12 @@ a:hover { color: var(--text); }
 	align-items: baseline;
 }
 
-/* Same pixel font as the title, a bit smaller and in the softer grey. */
+/* Same pixel font as the title, a bit smaller, in soft sea-glass teal. */
 .site-author {
 	font-family: var(--pixel-font);
 	font-size: 1.2rem;
 	letter-spacing: 0.04em;
-	color: var(--text-muted);
+	color: #6aa9a2;
 }
 
 .site-title {
