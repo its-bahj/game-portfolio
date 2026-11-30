@@ -67,6 +67,9 @@ const GAMES = [
 			{ keys: "M", action: "Mute / unmute" },
 		],
 		cover: "games/climbproof/images/action.png",
+		// coverInset: true leaves a border around the home-page card image, like Tower Break's
+		// (whose PNG already has one built in, so it doesn't need this).
+		coverInset: true,
 		screenshots: [
 			{ src: "games/climbproof/images/action.gif", caption: "A wave in action", wide: true },
 			{ src: "games/climbproof/images/draft.png", caption: "Drafting a card after a wave", wide: true },

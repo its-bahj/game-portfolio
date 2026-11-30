@@ -146,6 +146,14 @@ a:hover { color: var(--text); }
 	object-fit: cover;
 }
 
+/* Insets a cover so it doesn't touch the card edges, matching Tower Break's cover,
+   whose PNG has a built-in see-through border (16px of 256 at the sides, 15px of 128
+   top and bottom). Percentage padding is always measured from the card's WIDTH, so:
+   sides = 16 / 256 = 6.25%, top/bottom = 15 / 128 of the height = 5.86% of the width. */
+.game-card img.inset {
+	padding: 5.86% 6.25%;
+}
+
 .game-card-body {
 	padding: 1rem 1.1rem 1.2rem;
 }

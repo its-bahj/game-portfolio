@@ -16,6 +16,11 @@ for (const game of GAMES) {
 	if (game.pixelArt) {
 		img.className = "pixel-art";
 	}
+	// coverInset: true adds a border around the card image (see .inset in style.css).
+	// classList.add adds a class without removing ones already there.
+	if (game.coverInset) {
+		img.classList.add("inset");
+	}
 	img.src = game.cover;
 	img.alt = game.title + " cover art";
 	card.appendChild(img);
