@@ -13,7 +13,7 @@ const GAMES = [
 		id: "tower-break",
 		title: "Tower Break",
 		// tagline: one short line shown on the home page card.
-		tagline: "Smash your way up a medieval tower, one brick at a time.",
+		tagline: "Smash your way out of a medieval tower, one brick at a time.",
 		// description: longer text for the game's own page. Each string is one paragraph.
 		description: [
 			"Tower Break is a brick breaker set inside the walls of a medieval tower. Bounce the ball off your wooden paddle to knock out every brick, then climb to the next floor.",
